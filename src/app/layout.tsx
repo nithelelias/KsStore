@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
+import { APP_SUBTITLE, APP_TITLE } from "./values";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -15,8 +16,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "KStore - Artesanias",
-  description: "Catalogo de artesanias",
+  title: APP_TITLE,
+  description: APP_SUBTITLE,
 };
 
 export const viewport: Viewport = {
