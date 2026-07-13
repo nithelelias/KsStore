@@ -1,18 +1,20 @@
-'use client';
+"use client";
 
-import { useState, useMemo } from 'react';
-import ProductCard from './ProductCard';
-import { Product } from '@/lib/types';
+import { useState, useMemo } from "react";
+import ProductCard from "./ProductCard";
+import { Product } from "@/lib/types";
 
 export default function CatalogGrid({ products }: { products: Product[] }) {
   const [selected, setSelected] = useState<string[]>([]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
     for (const p of products) {
       if (p.Tags) {
-        for (const t of p.Tags.split(',').map((s) => s.trim()).filter(Boolean)) {
+        for (const t of p.Tags.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)) {
           tags.add(t);
         }
       }
@@ -24,30 +26,30 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
     if (selected.length === 0) return products;
     return products.filter((p) => {
       if (!p.Tags) return false;
-      const productTags = p.Tags.split(',').map((s) => s.trim().toLowerCase());
+      const productTags = p.Tags.split(",").map((s) => s.trim().toLowerCase());
       return selected.some((s) => productTags.includes(s.toLowerCase()));
     });
   }, [products, selected]);
 
   const toggle = (tag: string) => {
     setSelected((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   };
 
   const addCustom = () => {
     const tag = input.trim();
-    if (!tag || selected.includes(tag)) { setInput(''); return; }
+    if (!tag || selected.includes(tag)) {
+      setInput("");
+      return;
+    }
     setSelected((prev) => [...prev, tag]);
-    setInput('');
+    setInput("");
   };
 
   const remove = (tag: string) => {
     setSelected((prev) => prev.filter((t) => t !== tag));
   };
-
-  console.log({filtered,products})
-
   return (
     <>
       {/* Tag filter */}
@@ -62,7 +64,10 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
                   className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium bg-gray-900 text-white"
                 >
                   {tag}
-                  <button onClick={() => remove(tag)} className="ml-0.5 hover:text-gray-300">
+                  <button
+                    onClick={() => remove(tag)}
+                    className="ml-0.5 hover:text-gray-300"
+                  >
                     &#10005;
                   </button>
                 </span>
@@ -93,7 +98,7 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && addCustom()}
+              onKeyDown={(e) => e.key === "Enter" && addCustom()}
               placeholder="Escribir tag..."
               className="px-3 py-1 rounded-full text-sm border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-900 w-40"
             />
@@ -113,8 +118,8 @@ export default function CatalogGrid({ products }: { products: Product[] }) {
       {filtered.length === 0 ? (
         <p className="text-center text-gray-500 py-12">
           {selected.length > 0
-            ? 'No hay productos con esos tags'
-            : 'No hay productos disponibles'}
+            ? "No hay productos con esos tags"
+            : "No hay productos disponibles"}
         </p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
