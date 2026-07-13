@@ -67,8 +67,8 @@ GOOGLE_GAS_ID=your-gas-deployment-id
 ### 6. Install & Run
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open `http://localhost:3000/catalog`.

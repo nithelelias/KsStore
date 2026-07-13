@@ -1,34 +1,15 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ProductDetail from '@/components/ProductDetail';
-import { Product, Photo } from '@/lib/types';
-import { getConfig } from '@/lib/google';
+import { getProduct, getProductPhotos, getConfig } from '@/lib/google';
 
 export const dynamic = 'force-dynamic';
 
-async function getProduct(id: string): Promise<Product | null> {
-  const baseUrl = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : 'http://localhost:3000';
-  const res = await fetch(`${baseUrl}/api/products/${id}`, { cache: 'no-store' });
-  if (!res.ok) return null;
-  return res.json();
-}
-
-async function getPhotos(id: string): Promise<Photo[]> {
-  const baseUrl = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : 'http://localhost:3000';
-  const res = await fetch(`${baseUrl}/api/products/${id}/photos`, { cache: 'no-store' });
-  if (!res.ok) return [];
-  return res.json();
-}
-
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [product, photos, config] = await Promise.all([getProduct(id), getPhotos(id), getConfig()]);
-
+  const [product, config] = await Promise.all([getProduct(id), getConfig()]);
   if (!product) notFound();
+  const photos = product.CarpetaID ? await getProductPhotos(product.CarpetaID) : [];
 
   return (
     <main className="min-h-screen bg-gray-50">

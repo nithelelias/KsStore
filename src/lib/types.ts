@@ -19,8 +19,3 @@ export interface Photo {
   url: string;
   mimeType: string;
 }
-
-export interface Session {
-  Token: string;
-  CreatedAt: string;
-}
